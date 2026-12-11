@@ -12,7 +12,7 @@ public sealed record AppSettings
     public SystemConfig System { get; init; } = new();
 
     /// <inheritdoc cref="BotConfig"/>
-    public BotConfig Bot { get; init; } = new();
+    public Dictionary<string, BotConfig> Bots { get; init; } = [];
 
     /// <inheritdoc cref="DatabaseConfig"/>
     public DatabaseConfig Database { get; init; } = new();

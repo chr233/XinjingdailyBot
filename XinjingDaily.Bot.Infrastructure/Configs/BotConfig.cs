@@ -5,37 +5,16 @@ namespace XinjingDaily.Bot.Infrastructure.Configs;
 /// </summary>
 public sealed record BotConfig
 {
-    public string? BotToken { get; set; }
-
-    public string? BotProxy { get; set; }
-
     /// <summary>
-    /// 忽略机器人离线时的Update
+    /// 运行后是否启用机器人
     /// </summary>
-    public bool ThrowPendingUpdates { get; init; }
-
+    public bool Enable { get; set; }
     /// <summary>
-    /// 自动退出未在配置文件中定义的群组和频道, 默认 false
+    /// 机器人Token
     /// </summary>
-    public bool AutoLeaveOtherGroup { get; init; }
-
+    public string? Token { get; set; }
     /// <summary>
-    /// 启用定时发布
+    /// 机器人网络代理
     /// </summary>
-    public bool EnablePlanPost { get; init; }
-
-    /// <summary>
-    /// 二级菜单
-    /// </summary>
-    public bool PostSecondMenu { get; init; }
-
-    /// <summary>
-    /// 文本稿件发布时是否启用链接预览
-    /// </summary>
-    public bool EnableWebPagePreview { get; init; }
-
-    /// <summary>
-    /// 纯链接投稿显示警告
-    /// </summary>
-    public bool WarnRawLinkPost { get; init; }
+    public string? Proxy { get; set; }
 }

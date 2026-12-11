@@ -6,6 +6,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="ConfigureAwaitChecker.Analyzer" PrivateAssets="all" />
+		<PackageReference Include="Injectio" PrivateAssets="all" />
 	</ItemGroup>
 
 	<ItemGroup>

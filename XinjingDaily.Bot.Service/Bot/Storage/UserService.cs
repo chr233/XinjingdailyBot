@@ -9,7 +9,8 @@ using XinjingDaily.Bot.Infrastructure;
 using XinjingDaily.Bot.Infrastructure.Extensions;
 using XinjingDaily.Bot.Infrastructure.Strings;
 using XinjingDaily.Bot.Interface.Bot.Storage;
-using XinjingDaily.Bot.IRepository.History.User;
+// v3 重构：IUserInfoHistoryRepository 已注释，该命名空间暂无类型
+//using XinjingDaily.Bot.IRepository.History.User;
 using XinjingDaily.Bot.IRepository.Redis;
 using XinjingDaily.Bot.IRepository.User;
 using XinjingDaily.Bot.IRepository.User.Rbac;
@@ -22,7 +23,8 @@ public sealed class UserService : IUserService
     private readonly ILogger<UserService> _logger;
     private readonly AppSettings _options;
     private readonly IUserInfoRepository _userInfoRepository;
-    private readonly IUserInfoHistoryRepository _userInfoHistoryRepository;
+    // v3 重构：IUserInfoHistoryRepository 已注释（用户历史功能下线重构），字段同步注释
+    //private readonly IUserInfoHistoryRepository _userInfoHistoryRepository;
     private readonly IUserRoleRepository _userRoleRepository;
     private readonly IRoleClaimRepository _roleClaimRepository;
     private readonly IUserClaimRepository _userClaimRepository;
@@ -44,7 +46,7 @@ public sealed class UserService : IUserService
 
         var scope = _serviceScopeFactory.CreateScope();
         _userInfoRepository = scope.ServiceProvider.GetRequiredService<IUserInfoRepository>();
-        _userInfoHistoryRepository = scope.ServiceProvider.GetRequiredService<IUserInfoHistoryRepository>();
+        //_userInfoHistoryRepository = scope.ServiceProvider.GetRequiredService<IUserInfoHistoryRepository>();
         _userRoleRepository = scope.ServiceProvider.GetRequiredService<IUserRoleRepository>();
         _roleClaimRepository = scope.ServiceProvider.GetRequiredService<IRoleClaimRepository>();
         _userClaimRepository = scope.ServiceProvider.GetRequiredService<IUserClaimRepository>();
@@ -349,7 +351,8 @@ public sealed class UserService : IUserService
                 userInfo.FirstName = user.FirstName;
                 userInfo.LastName = user.LastName;
 
-                await _userInfoHistoryRepository.CreateHistoryAsync(userInfo, nickChanged, userNameChanged).ConfigureAwait(false);
+                // v3 重构：用户历史功能下线，历史记录写入暂时跳过
+                //await _userInfoHistoryRepository.CreateHistoryAsync(userInfo, nickChanged, userNameChanged).ConfigureAwait(false);
                 await _userInfoRepository.UpdateTelegramNameAndNickNameAsync(userInfo).ConfigureAwait(false);
             }
 

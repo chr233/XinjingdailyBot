@@ -11,6 +11,7 @@
   </Folder>
   <Folder Name="/2. 实体/">
     <Project Path="XinjingDaily.Bot.Data/XinjingDaily.Bot.Data.csproj" />
+    <Project Path="XinjingDaily.Bot.DTO/XinjingDaily.Bot.DTO.csproj" />
     <Project Path="XinjingDaily.Bot.Entry/XinjingDaily.Bot.Entry.csproj" />
     <Project Path="XinjingDaily.Bot.ObsoleteEntry/XinjingDaily.Bot.ObsoleteEntry.csproj" Id="e942140a-404f-4406-b00d-483f9c07917b" />
   </Folder>

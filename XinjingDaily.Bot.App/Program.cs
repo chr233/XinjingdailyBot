@@ -40,6 +40,9 @@ services.AddSqlSugarSetup();
 // Redis
 services.AddRedis();
 
+// SignalR
+services.AddSignalREx();
+
 // 添加服务
 services.AddAppService();
 
@@ -50,7 +53,7 @@ services.AddQuartzSetup(builder.Configuration);
 services.AddHttpClients();
 
 // Telegram
-services.AddTelegramBotClient();
+services.AddTelegramBotClient(builder.Configuration);
 
 // Web API
 services.AddWebAPI(builder.WebHost);

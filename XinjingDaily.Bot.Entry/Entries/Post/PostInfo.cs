@@ -159,6 +159,21 @@ public sealed record PostInfo : IModifyAt, ICreateAt
     /// </summary>
     public long ReviewerUId { get; set; } = -1;
 
+    /// <summary>
+    /// Bot 实例 ID
+    /// </summary>
+    public int BotId { get; set; } = 1;
+
+    /// <summary>
+    /// 主发布频道主键
+    /// </summary>
+    public int? ChannelId { get; set; }
+
+    /// <summary>
+    /// 实际发布时间
+    /// </summary>
+    public DateTime? PublishAt { get; set; }
+
     /// <inheritdoc cref="ICreateAt"/>
     public DateTime CreateAt { get; set; } = DateTime.UtcNow;
     /// <inheritdoc cref="IModifyAt"/>

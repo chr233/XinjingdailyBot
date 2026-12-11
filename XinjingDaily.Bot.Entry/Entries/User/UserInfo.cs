@@ -55,6 +55,32 @@ public sealed record UserInfo : IModifyAt, ICreateAt
     /// </summary>
     public bool IsBot { get; set; }
 
+    /// <summary>
+    /// 头像地址
+    /// </summary>
+    [SugarColumn(IsNullable = true, Length = 500)]
+    public string? Avatar { get; set; }
+
+    /// <summary>
+    /// 经验值
+    /// </summary>
+    public int Exp { get; set; }
+
+    /// <summary>
+    /// 等级
+    /// </summary>
+    public int Level { get; set; } = 1;
+
+    /// <summary>
+    /// 积分
+    /// </summary>
+    public int Points { get; set; }
+
+    /// <summary>
+    /// 最近活跃时间
+    /// </summary>
+    public DateTime LastActiveAt { get; set; } = DateTime.MinValue;
+
     /// <inheritdoc cref="ICreateAt"/>
     public DateTime CreateAt { get; set; } = DateTime.UtcNow;
     /// <inheritdoc cref="IModifyAt"/>

@@ -15,8 +15,11 @@
 
 	<ItemGroup>
 		<PackageReference Include="ConfigureAwaitChecker.Analyzer" PrivateAssets="all" />
+		<PackageReference Include="FluentValidation" />
 		<PackageReference Include="Injectio" PrivateAssets="all" />
+		<PackageReference Include="Microsoft.Extensions.Logging" />
 		<PackageReference Include="NRedisStack" />
+		<PackageReference Include="Riok.Mapperly" />
 		<PackageReference Include="StackExchange.Redis" />
 	</ItemGroup>
 

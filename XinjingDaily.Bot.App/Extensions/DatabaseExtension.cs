@@ -108,7 +108,7 @@ public static class DatabaseExtension
                     }
                     else
                     {
-                        _logger.Info("数据库连接: {0}", connStr.Replace(config.Password, "***"));
+                        _logger.Info("数据库连接: {0}", connStr!.Replace(config.Password, "***"));
                     }
 #endif
                 }

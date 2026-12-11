@@ -14,13 +14,7 @@
 
   // 机器人设置
   "Bot": {
-    "BotToken": "",
-    "BotProxy": null,
-    "ThrowPendingUpdates": false,
-    "AutoLeaveOtherGroup": false,
-    "EnablePlanPost": false,
-    "PostSecondMenu": false,
-    "EnableWebPagePreview": false
+
   },
 
   //网络设置

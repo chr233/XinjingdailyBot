@@ -14,6 +14,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
 		<PackageReference Include="NLog.Extensions.Logging" />
 		<PackageReference Include="NLog.Web.AspNetCore" />
 		<PackageReference Include="NSwag.AspNetCore" />
