@@ -30,6 +30,18 @@ public interface IRepository<TEntity, TKey>
     /// <param name="entities"></param>
     /// <returns></returns>
     Task<int> InsertAsync(TEntity[] entities, CancellationToken token = default);
+    /// <summary>
+    /// 批量插入或更新
+    /// </summary>
+    /// <param name="entities"></param>
+    /// <returns></returns>
+    Task<int> InsertOrUpdateAsync(List<TEntity> entities);
+    /// <summary>
+    /// 批量插入或更新
+    /// </summary>
+    /// <param name="entities"></param>
+    /// <returns></returns>
+    Task<int> InsertOrIgnoreAsync(List<TEntity> entities);
     #endregion
 
     #region Update
@@ -120,7 +132,5 @@ public interface IRepository<TEntity, TKey>
     /// <param name="predicate"></param>
     /// <returns></returns>
     Task<int> CountAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken token = default);
-    Task<int> InsertOrUpdateAsync(List<TEntity> entities, CancellationToken token = default);
-    Task<int> InsertOrIgnoreAsync(List<TEntity> entities, CancellationToken token = default);
     #endregion
 }

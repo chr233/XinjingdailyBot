@@ -164,9 +164,7 @@ public abstract class Repository<TEntity, TKey>(
             .ConfigureAwait(false);
     }
 
-    /// <summary>
-    /// 批量插入或更新（存在则更新，不存在则插入）
-    /// </summary>
+    /// <inheritdoc />
     public virtual async Task<int> InsertOrUpdateAsync(List<TEntity> entities)
     {
         var storage = await Storageable(entities)
@@ -188,9 +186,7 @@ public abstract class Repository<TEntity, TKey>(
         return storage.InsertList.Count + storage.UpdateList.Count;
     }
 
-    /// <summary>
-    /// 批量插入（忽略已存在的记录）
-    /// </summary>
+    /// <inheritdoc />
     public virtual async Task<int> InsertOrIgnoreAsync(List<TEntity> entities)
     {
         var storage = await Storageable(entities)

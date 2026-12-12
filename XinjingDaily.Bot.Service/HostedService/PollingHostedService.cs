@@ -20,7 +20,7 @@ public class PollingService(
         IOptions<AppSettings> options) : BackgroundService
 {
 
-    private readonly bool _throwPendingUpdates = options.Value.Bot.ThrowPendingUpdates;
+    //private readonly bool _throwPendingUpdates = options.Value.Bot.ThrowPendingUpdates;
 
     /// <summary>
     /// 执行
@@ -46,7 +46,7 @@ public class PollingService(
 
                 var receiverOptions = new ReceiverOptions {
                     AllowedUpdates = [],
-                    DropPendingUpdates = _throwPendingUpdates,
+                    //DropPendingUpdates = _throwPendingUpdates,
                     Limit = 100,
                 };
 

@@ -17,6 +17,8 @@
 		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
 		<PackageReference Include="NLog.Extensions.Logging" />
 		<PackageReference Include="NLog.Web.AspNetCore" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+		<PackageReference Include="Microsoft.OpenApi" />
 		<PackageReference Include="NSwag.AspNetCore" />
 		<PackageReference Include="Quartz.AspNetCore" />
 		<PackageReference Include="Scalar.AspNetCore" />
