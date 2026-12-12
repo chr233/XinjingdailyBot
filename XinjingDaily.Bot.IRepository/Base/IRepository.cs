@@ -17,19 +17,19 @@ public interface IRepository<TEntity, TKey>
     /// </summary>
     /// <param name="entity"></param>
     /// <returns></returns>
-    Task<int> InsertAsync(TEntity entity);
+    Task<int> InsertAsync(TEntity entity, CancellationToken token = default);
     /// <summary>
     /// 批量添加
     /// </summary>
     /// <param name="entities"></param>
     /// <returns></returns>
-    Task<int> InsertAsync(List<TEntity> entities);
+    Task<int> InsertAsync(List<TEntity> entities, CancellationToken token = default);
     /// <summary>
     /// 批量添加
     /// </summary>
     /// <param name="entities"></param>
     /// <returns></returns>
-    Task<int> InsertAsync(TEntity[] entities);
+    Task<int> InsertAsync(TEntity[] entities, CancellationToken token = default);
     #endregion
 
     #region Update
@@ -38,20 +38,20 @@ public interface IRepository<TEntity, TKey>
     /// </summary>
     /// <param name="entity"></param>
     /// <returns></returns>
-    Task<bool> UpdateAsync(TEntity entity);
+    Task<bool> UpdateAsync(TEntity entity, CancellationToken token = default);
 
     /// <summary>
     /// 批量更新
     /// </summary>
     /// <param name="entities"></param>
     /// <returns></returns>
-    Task<bool> UpdateAsync(List<TEntity> entities);
+    Task<bool> UpdateAsync(List<TEntity> entities, CancellationToken token = default);
     /// <summary>
     /// 批量更新
     /// </summary>
     /// <param name="entities"></param>
     /// <returns></returns>
-    Task<bool> UpdateAsync(TEntity[] entities);
+    Task<bool> UpdateAsync(TEntity[] entities, CancellationToken token = default);
     #endregion
 
     #region Delete
@@ -60,36 +60,29 @@ public interface IRepository<TEntity, TKey>
     /// </summary>
     /// <param name="entity"></param>
     /// <returns></returns>
-    Task<bool> DeleteAsync(TEntity entity);
+    Task<bool> DeleteAsync(TEntity entity, CancellationToken token = default);
 
     /// <summary>
     /// 批量删除
     /// </summary>
     /// <param name="entities"></param>
     /// <returns></returns>
-    Task<bool> DeleteAsync(List<TEntity> entities);
+    Task<bool> DeleteAsync(List<TEntity> entities, CancellationToken token = default);
     #endregion
 
     #region Update
     /// <summary>
-    /// 根据ID查询
-    /// </summary>
-    /// <param name="id"></param>
-    /// <returns></returns>
-    Task<TEntity?> QueryByIdAsync(TKey id);
-
-    /// <summary>
     /// 查询所有
     /// </summary>
     /// <returns></returns>
-    Task<List<TEntity>> QueryAllAsync();
+    Task<List<TEntity>> QueryAllAsync(CancellationToken token = default);
 
     /// <summary>
     /// 根据条件查询
     /// </summary>
     /// <param name="predicate"></param>
     /// <returns></returns>
-    Task<List<TEntity>> QueryAsync(Expression<Func<TEntity, bool>> predicate);
+    Task<List<TEntity>> QueryAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken token = default);
 
     /// <summary>
     /// 分页查询
@@ -97,7 +90,7 @@ public interface IRepository<TEntity, TKey>
     /// <param name="pageIndex"></param>
     /// <param name="pageSize"></param>
     /// <returns></returns>
-    Task<PageData<TEntity>> QueryPageAsync(int pageIndex, int pageSize);
+    Task<PageData<TEntity>> QueryPageAsync(int pageIndex, int pageSize, CancellationToken token = default);
 
     /// <summary>
     /// 分页查询
@@ -106,28 +99,28 @@ public interface IRepository<TEntity, TKey>
     /// <param name="pageSize"></param>
     /// <param name="predicate"></param>
     /// <returns></returns>
-    Task<PageData<TEntity>> QueryPageAsync(int pageIndex, int pageSize, Expression<Func<TEntity, bool>> predicate);
+    Task<PageData<TEntity>> QueryPageAsync(int pageIndex, int pageSize, Expression<Func<TEntity, bool>> predicate, CancellationToken token = default);
 
     /// <summary>
     /// 是否存在
     /// </summary>
     /// <param name="predicate"></param>
     /// <returns></returns>
-    Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate);
+    Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken token = default);
     /// <summary>
     /// 统计数量
     /// </summary>
     /// <param name="predicate"></param>
     /// <returns></returns>
-    Task<int> CountAsync();
+    Task<int> CountAsync(CancellationToken token = default);
 
     /// <summary>
     /// 统计数量
     /// </summary>
     /// <param name="predicate"></param>
     /// <returns></returns>
-    Task<int> CountAsync(Expression<Func<TEntity, bool>> predicate);
-    Task<int> InsertOrUpdateAsync(List<TEntity> entities);
-    Task<int> InsertOrIgnoreAsync(List<TEntity> entities);
+    Task<int> CountAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken token = default);
+    Task<int> InsertOrUpdateAsync(List<TEntity> entities, CancellationToken token = default);
+    Task<int> InsertOrIgnoreAsync(List<TEntity> entities, CancellationToken token = default);
     #endregion
 }

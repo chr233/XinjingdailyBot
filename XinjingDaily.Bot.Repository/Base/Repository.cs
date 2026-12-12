@@ -141,26 +141,26 @@ public abstract class Repository<TEntity, TKey>(
 
     #region Create
     /// <inheritdoc />
-    public virtual async Task<int> InsertAsync(TEntity entity)
+    public virtual async Task<int> InsertAsync(TEntity entity, CancellationToken token = default)
     {
         return await Insertable(entity)
-            .ExecuteReturnIdentityAsync()
+            .ExecuteReturnIdentityAsync(token)
             .ConfigureAwait(false);
     }
 
     /// <inheritdoc />
-    public virtual async Task<int> InsertAsync(List<TEntity> entities)
+    public virtual async Task<int> InsertAsync(List<TEntity> entities, CancellationToken token = default)
     {
         return await Insertable(entities)
-            .ExecuteReturnIdentityAsync()
+            .ExecuteReturnIdentityAsync(token)
             .ConfigureAwait(false);
     }
 
     /// <inheritdoc />
-    public virtual async Task<int> InsertAsync(TEntity[] entities)
+    public virtual async Task<int> InsertAsync(TEntity[] entities, CancellationToken token = default)
     {
         return await Insertable(entities)
-            .ExecuteReturnIdentityAsync()
+            .ExecuteReturnIdentityAsync(token)
             .ConfigureAwait(false);
     }
 
@@ -206,26 +206,26 @@ public abstract class Repository<TEntity, TKey>(
 
     #region Update
     /// <inheritdoc />
-    public virtual async Task<bool> UpdateAsync(TEntity entity)
+    public virtual async Task<bool> UpdateAsync(TEntity entity, CancellationToken token = default)
     {
         return await Updateable(entity)
-            .ExecuteCommandAsync()
+            .ExecuteCommandAsync(token)
             .ConfigureAwait(false) > 0;
     }
 
     /// <inheritdoc />
-    public virtual async Task<bool> UpdateAsync(List<TEntity> entities)
+    public virtual async Task<bool> UpdateAsync(List<TEntity> entities, CancellationToken token = default)
     {
         return await Updateable(entities)
-            .ExecuteCommandAsync()
+            .ExecuteCommandAsync(token)
             .ConfigureAwait(false) > 0;
     }
 
     /// <inheritdoc />
-    public virtual async Task<bool> UpdateAsync(TEntity[] entities)
+    public virtual async Task<bool> UpdateAsync(TEntity[] entities, CancellationToken token = default)
     {
         return await Updateable(entities)
-            .ExecuteCommandAsync()
+            .ExecuteCommandAsync(token)
             .ConfigureAwait(false) > 0;
     }
     #endregion
@@ -234,96 +234,88 @@ public abstract class Repository<TEntity, TKey>(
 
 
     /// <inheritdoc />
-    public virtual async Task<bool> DeleteAsync(TEntity entity)
+    public virtual async Task<bool> DeleteAsync(TEntity entity, CancellationToken token = default)
     {
         return await Deleteable(entity)
-            .ExecuteCommandAsync()
+            .ExecuteCommandAsync(token)
             .ConfigureAwait(false) > 0;
     }
 
     /// <inheritdoc />
-    public virtual async Task<bool> DeleteAsync(List<TEntity> entities)
+    public virtual async Task<bool> DeleteAsync(List<TEntity> entities, CancellationToken token = default)
     {
         return await Deleteable(entities)
-            .ExecuteCommandAsync()
+            .ExecuteCommandAsync(token)
             .ConfigureAwait(false) > 0;
     }
     #endregion
 
     #region Query
     /// <inheritdoc />
-    public virtual async Task<TEntity?> QueryByIdAsync(TKey id)
-    {
-        return await Queryable()
-            .InSingleAsync(id)
-            .ConfigureAwait(false);
-    }
-
-    /// <inheritdoc />
-    public virtual async Task<List<TEntity>> QueryAsync(Expression<Func<TEntity, bool>> predicate)
+    public virtual async Task<List<TEntity>> QueryAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken token = default)
     {
         return await Queryable()
             .Where(predicate)
-            .ToListAsync()
+            .ToListAsync(token)
             .ConfigureAwait(false);
     }
 
     /// <inheritdoc />
-    public virtual async Task<List<TEntity>> QueryAllAsync()
+    public virtual async Task<List<TEntity>> QueryAllAsync(CancellationToken token = default)
     {
         return await Queryable()
-            .ToListAsync()
+            .ToListAsync(token)
             .ConfigureAwait(false);
     }
 
     /// <inheritdoc />
-    public virtual async Task<PageData<TEntity>> QueryPageAsync(int pageIndex, int pageSize)
+    public virtual async Task<PageData<TEntity>> QueryPageAsync(int pageIndex, int pageSize, CancellationToken token = default)
     {
         var totalNumber = new RefAsync<int>(0);
         var totalPage = new RefAsync<int>(0);
         var result = await Queryable()
-            .ToPageListAsync(pageIndex, pageSize, totalNumber, totalPage)
+            .ToPageListAsync(pageIndex, pageSize, totalNumber, totalPage, token)
             .ConfigureAwait(false);
 
         return new PageData<TEntity>(pageIndex, result.Count, totalPage.Value, totalNumber.Value, result);
     }
 
     /// <inheritdoc />
-    public virtual async Task<PageData<TEntity>> QueryPageAsync(int pageIndex, int pageSize, Expression<Func<TEntity, bool>> predicate)
+    public virtual async Task<PageData<TEntity>> QueryPageAsync(int pageIndex, int pageSize, Expression<Func<TEntity, bool>> predicate, CancellationToken token = default)
     {
         var totalNumber = new RefAsync<int>(0);
         var totalPage = new RefAsync<int>(0);
         var result = await Queryable()
             .Where(predicate)
-            .ToPageListAsync(pageIndex, pageSize, totalNumber, totalPage)
+            .ToPageListAsync(pageIndex, pageSize, totalNumber, totalPage, token)
             .ConfigureAwait(false);
 
         return new PageData<TEntity>(pageIndex, result.Count, totalPage.Value, totalNumber.Value, result);
     }
 
     /// <inheritdoc />
-    public virtual async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate)
+    public virtual async Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken token = default)
     {
         return await Queryable()
             .Where(predicate)
-            .AnyAsync()
+            .AnyAsync(token)
             .ConfigureAwait(false);
     }
 
     /// <inheritdoc />
-    public virtual async Task<int> CountAsync()
+    public virtual async Task<int> CountAsync(CancellationToken token = default)
     {
         return await Queryable()
-            .CountAsync()
+            .CountAsync(token)
             .ConfigureAwait(false);
     }
 
     /// <inheritdoc />
-    public virtual async Task<int> CountAsync(Expression<Func<TEntity, bool>> predicate)
+    public virtual async Task<int> CountAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken token = default)
     {
         return await Queryable()
             .Where(predicate)
-            .CountAsync()
+            .CountAsync(token)
             .ConfigureAwait(false);
     }
     #endregion
