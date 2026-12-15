@@ -43,6 +43,9 @@ services.AddRedis();
 // SignalR
 services.AddSignalREx();
 
+// MessagePipe
+services.AddMessagePipeEx();
+
 // 添加服务
 services.AddAppService();
 

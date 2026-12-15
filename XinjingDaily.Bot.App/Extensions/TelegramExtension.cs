@@ -26,24 +26,23 @@ public static class TelegramExtension
 
             var appConfig = configuration.Get<AppSettings>();
 
+            int botCount = 0;
+
             if (appConfig?.Bots?.Count > 0)
             {
+                var timeout = Math.Max(30, appConfig.Network.Timeout); // 最小30秒超时
+
                 foreach (var (key, config) in appConfig.Bots)
                 {
-                    services.TryAddTransient<ITelegramBotClient>(sp => {
+                    // 校验 BotToken
+                    if (string.IsNullOrEmpty(config.Token))
+                    {
+                        _logger.Warn("Bots.{0}.Token 无效", key);
+                        continue;
+                    }
 
-                        // 校验 BotToken
-                        if (string.IsNullOrEmpty(config.Token))
-                        {
-                            var logger = sp.GetRequiredService<ILogger<Program>>();
-                            logger.LogError("BotToken 不能为空, 请检查 Bot 配置");
-                            SystemUtils.Shutdown();
-                            throw new Exception("");
-                        }
-
+                    services.TryAddKeyedTransient<ITelegramBotClient>(key, (sp, _) => {
                         var handler = HttpClientExtension.CreateHttpClientHandler(TelegramClient, config.Proxy);
-
-                        var timeout = Math.Max(30, appConfig.Network.Timeout); // 最小30秒超时
 
                         var httpClient = new HttpClient(handler, disposeHandler: false) {
                             BaseAddress = HttpClientExtension.GetBaseAddress(TelegramClient, appConfig.Network.TelegramApi),
@@ -54,13 +53,19 @@ public static class TelegramExtension
                         httpClient.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(publicIdentifier, BuildInfo.Version));
 
                         var options = new TelegramBotClientOptions(config.Token, appConfig.Network.TelegramApi, false);
-                        return new TelegramBotClient(options, httpClient);
+                        var client = new TelegramBotClient(options, httpClient);
+                        return client;
                     });
+
+                    botCount++;
                 }
             }
-            else
+
+            if (botCount == 0)
             {
-                _logger.Error("没有可用的机器人配置, 请在 config.json 的 Bots 节配置至少一个机器人");
+                _logger.Error("没有任何有效的机器人配置, 请在 config.json 的 Bots 节配置至少一个机器人");
+                SystemUtils.Shutdown();
+                throw new Exception("");
             }
         }
     }

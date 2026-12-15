@@ -7,7 +7,6 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.OpenApi" />
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" />
-		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
 		<PackageReference Include="Microsoft.Extensions.Http" />
 		<PackageReference Include="Quartz" />
 		<PackageReference Include="SkiaSharp" />
