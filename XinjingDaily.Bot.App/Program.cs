@@ -1,4 +1,5 @@
 using XinjingDaily.Bot.App.Extensions;
+using XinjingDaily.Bot.App.Loader;
 using XinjingDaily.Bot.Infrastructure;
 
 
@@ -25,48 +26,16 @@ var builder = WebApplication.CreateBuilder(args);
 // 服务注册
 var services = builder.Services;
 
-// NLog
-services.AddNLogEx();
+var builtInModules = ModuleCatalog.BuiltIn;
+var moduleLoader = new ModuleLoader(builtInModules);
 
-// 配置类支持
-builder.AddCustomJsonFiles();
+var config = builder.AddCustomJsonFiles();   // 改成返回 IConfigurationRoot
+moduleLoader.Configure(services, config);
+moduleLoader.RegisterServices(services);
+moduleLoader.RegisterConfigureServices(services, config);
 
-// 设置 Kestrel
-builder.WebHost.SetupKestrel();
-
-// SqlSugar
-services.AddSqlSugarSetup();
-
-// Redis
-services.AddRedis();
-
-// SignalR
-services.AddSignalREx();
-
-// MessagePipe
-services.AddMessagePipeEx();
-
-// 添加服务
-services.AddAppService();
-
-// 添加定时任务
-services.AddQuartzSetup(builder.Configuration);
-
-// 注册HttpClient
-services.AddHttpClients();
-
-// Telegram
-services.AddTelegramBotClient(builder.Configuration);
-
-// Web API
-services.AddWebAPI(builder.WebHost);
 
 var app = builder.Build();
-
-// Web API
-app.UseWebAPI();
-
-// 尝试初始化服务
-await app.TryInitializeServicesAsync().ConfigureAwait(false);
+await moduleLoader.InitializeAsync(app);
 
 app.Run();

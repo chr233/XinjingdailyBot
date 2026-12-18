@@ -348,3 +348,7 @@ healthchecksdb
 
 #Ignore vscode AI rules
 .github/instructions/codacy.instructions.md
+
+# NLog 输出
+logs/
+**/logs/

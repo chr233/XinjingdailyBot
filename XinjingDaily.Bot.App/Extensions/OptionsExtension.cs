@@ -1,5 +1,3 @@
-using XinjingDaily.Bot.Infrastructure;
-
 namespace XinjingDaily.Bot.App.Extensions;
 
 /// <summary>
@@ -13,7 +11,7 @@ public static class OptionsExtension
         /// 添加自定义配置文件
         /// </summary>
         /// <param name="builder"></param>
-        public void AddCustomJsonFiles()
+        public IConfigurationRoot AddCustomJsonFiles()
         {
             var config = builder.Configuration
                 .AddJsonFile("config.json", false, false)
@@ -21,7 +19,7 @@ public static class OptionsExtension
                 .AddUserSecrets<Program>()
                 .Build();
 
-            builder.Services.Configure<AppSettings>(config);
+            return config;
         }
     }
 }

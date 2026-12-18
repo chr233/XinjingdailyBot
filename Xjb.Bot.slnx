@@ -1,0 +1,28 @@
+<Solution>
+  <Folder Name="/0. 杂项/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/1. 基础设施/">
+    <Project Path="XinjingDaily.Bot.Infrastructure.Caching/XinjingDaily.Bot.Infrastructure.Caching.csproj" Id="430ff489-f99f-466f-bdb8-a840b3966ca9" />
+    <Project Path="XinjingDaily.Bot.Infrastructure.Data/XinjingDaily.Bot.Infrastructure.Data.csproj" Id="94c6c451-238d-4cce-8029-17685ab3efb5" />
+    <Project Path="XinjingDaily.Bot.Infrastructure.Logging/XinjingDaily.Bot.Infrastructure.Logging.csproj" Id="60d3189e-e68b-4be0-88c8-b2362d9b6b3d" />
+    <Project Path="XinjingDaily.Bot.Infrastructure.Networking/XinjingDaily.Bot.Infrastructure.Networking.csproj" Id="8fa71205-f5f7-46c7-b2af-53b9d7908f34" />
+    <Project Path="XinjingDaily.Bot.Infrastructure/XinjingDaily.Bot.Infrastructure.csproj" Id="513da1c1-9b97-49d7-a7dd-fc665d8de0f6" />
+  </Folder>
+  <Folder Name="/2. 系统模块/">
+    <Project Path="XinjingDaily.Bot.System.BotCore/XinjingDaily.Bot.System.BotCore.csproj" Id="34bd03d3-b134-4ee6-a935-cf999a3ab38a" />
+    <Project Path="XinjingDaily.Bot.System.ScheduleJob/XinjingDaily.Bot.System.ScheduleJob.csproj" Id="41b30e15-7077-43b6-8c67-992bc21e8c10" />
+    <Project Path="XinjingDaily.Bot.System.WebApi/XinjingDaily.Bot.System.WebApi.csproj" Id="459d5da7-392c-48c2-84b9-935c22ae4587" />
+  </Folder>
+  <Folder Name="/3. 功能模块/">
+    <Project Path="XinjingDaily.Bot.Feature.User/XinjingDaily.Bot.Feature.User.csproj" Id="e8076b02-ab12-4356-ba49-62cb64379e66" />
+  </Folder>
+  <Folder Name="/4. 测试/">
+    <Project Path="XinjingDaily.Bot.Test/XinjingDaily.Bot.Test.csproj" Id="d76c6e18-1aba-4629-ae82-219966ae680b" />
+  </Folder>
+  <Folder Name="/5. 应用/">
+    <Project Path="XinjingDaily.Bot.App/XinjingDaily.Bot.App.csproj" />
+  </Folder>
+</Solution>

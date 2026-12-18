@@ -1,8 +1,0 @@
-{
-  "profiles": {
-    "调试源生成器": {
-      "commandName": "DebugRoslynComponent",
-      "targetProject": "..\\XinjingDaily.Bot.Entry\\XinjingDaily.Bot.Entry.csproj"
-    }
-  }
-}

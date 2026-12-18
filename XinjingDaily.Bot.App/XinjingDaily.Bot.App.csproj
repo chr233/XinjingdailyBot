@@ -1,17 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
 		<UserSecretsId>c798909b-7fb5-44be-83ad-3a0355d63f49</UserSecretsId>
 	</PropertyGroup>
-
-	<ItemGroup>
-		<None Remove="Properties\launchSettings.json" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<AdditionalFiles Include="Properties\launchSettings.json" />
-	</ItemGroup>
 
 	<ItemGroup>
 		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
@@ -23,44 +15,37 @@
 		<PackageReference Include="Quartz.AspNetCore" />
 		<PackageReference Include="Scalar.AspNetCore" />
 		<PackageReference Include="SqlSugarCore" />
-		<PackageReference Include="ConfigureAwaitChecker.Analyzer" PrivateAssets="all" />
+		<PackageReference Include="MessagePipe" />
 	</ItemGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\XinjingDaily.Bot.Command\XinjingDaily.Bot.Command.csproj" />
-		<ProjectReference Include="..\XinjingDaily.Bot.Controllers\XinjingDaily.Bot.Controllers.csproj" />
-		<ProjectReference Include="..\XinjingDaily.Bot.Entry\XinjingDaily.Bot.Entry.csproj" />
-		<ProjectReference Include="..\XinjingDaily.Bot.Infrastructure\XinjingDaily.Bot.Infrastructure.csproj" />
-		<ProjectReference Include="..\XinjingDaily.Bot.Interface\XinjingDaily.Bot.Interface.csproj" />
-		<ProjectReference Include="..\XinjingDaily.Bot.Repository\XinjingDaily.Bot.Repository.csproj" />
-		<ProjectReference Include="..\XinjingDaily.Bot.Service\XinjingDaily.Bot.Service.csproj" />
-		<ProjectReference Include="..\XinjingDaily.Bot.SignalR\XinjingDaily.Bot.SignalR.csproj" />
-		<ProjectReference Include="..\XinjingDaily.Bot.Tasks\XinjingDaily.Bot.Tasks.csproj" />
-	</ItemGroup>
 
-	<ItemGroup Condition="'$(Configuration)'=='Debug'">
-
-	</ItemGroup>
 
 	<ItemGroup>
 		<None Include="..\.editorconfig" Link=".editorconfig" />
 	</ItemGroup>
 
+	<!-- nlog.config 需与宿主 exe 同级交付；PublishSingleFile=true 时必须排除在单文件包之外，
+	     否则配置会被压缩进 exe，导致 ${basedir} 旁找不到配置文件、autoReload 热重载失效。
+	     注意：Web SDK 默认把 **/*.config 归入 Content（而非 None），故此处必须 Update Content，
+	     写 None 不会命中任何项、元数据会被静默丢弃。 -->
 	<ItemGroup>
-		<Content Include="..\LICENSE.txt">
+		<Content Update="nlog.config">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-			<Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
 		</Content>
 	</ItemGroup>
 
-	<ItemGroup>
-		<Content Include="..\README.md">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-			<Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
-		</Content>
-	</ItemGroup>
 
+
+	<ItemGroup>
+	  <ProjectReference Include="..\XinjingDaily.Bot.Feature.User\XinjingDaily.Bot.Feature.User.csproj" />
+	  <ProjectReference Include="..\XinjingDaily.Bot.Infrastructure.Caching\XinjingDaily.Bot.Infrastructure.Caching.csproj" />
+	  <ProjectReference Include="..\XinjingDaily.Bot.Infrastructure.Data\XinjingDaily.Bot.Infrastructure.Data.csproj" />
+	  <ProjectReference Include="..\XinjingDaily.Bot.Infrastructure.Logging\XinjingDaily.Bot.Infrastructure.Logging.csproj" />
+	  <ProjectReference Include="..\XinjingDaily.Bot.Infrastructure.Networking\XinjingDaily.Bot.Infrastructure.Networking.csproj" />
+	  <ProjectReference Include="..\XinjingDaily.Bot.Infrastructure\XinjingDaily.Bot.Infrastructure.csproj" />
+	  <ProjectReference Include="..\XinjingDaily.Bot.System.BotCore\XinjingDaily.Bot.System.BotCore.csproj" />
+	  <ProjectReference Include="..\XinjingDaily.Bot.System.WebApi\XinjingDaily.Bot.System.WebApi.csproj" />
+	</ItemGroup>
 
 </Project>

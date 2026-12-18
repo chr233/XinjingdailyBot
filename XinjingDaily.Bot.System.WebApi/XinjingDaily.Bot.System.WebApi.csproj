@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Library</OutputType>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+		<PackageReference Include="NLog.Extensions.Logging" />
+		<PackageReference Include="NLog.Web.AspNetCore" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+		<PackageReference Include="Microsoft.OpenApi" />
+		<PackageReference Include="NSwag.AspNetCore" />
+		<PackageReference Include="Scalar.AspNetCore" />
+		<PackageReference Include="ConfigureAwaitChecker.Analyzer" PrivateAssets="all" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="..\.editorconfig" Link=".editorconfig" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\XinjingDaily.Bot.Infrastructure.Caching\XinjingDaily.Bot.Infrastructure.Caching.csproj" />
+		<ProjectReference Include="..\XinjingDaily.Bot.Infrastructure.Data\XinjingDaily.Bot.Infrastructure.Data.csproj" />
+		<ProjectReference Include="..\XinjingDaily.Bot.Infrastructure.Logging\XinjingDaily.Bot.Infrastructure.Logging.csproj" />
+		<ProjectReference Include="..\XinjingDaily.Bot.Infrastructure\XinjingDaily.Bot.Infrastructure.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Update="Localization\Emojis.resx" EmitFormatMethods="true" Public="true" AccessModifier="Public" />
+		<EmbeddedResource Update="Localization\Langs.resx" EmitFormatMethods="true" Public="true" AccessModifier="Public" />
+	</ItemGroup>
+
+</Project>
